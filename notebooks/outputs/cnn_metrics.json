@@ -1,0 +1,82 @@
+{
+  "model": "FashionCNN (Config A (lr=1e-3, drop=0.3))",
+  "averaging": "macro",
+  "test_accuracy": 0.9351,
+  "macro_precision": 0.9348235374898831,
+  "macro_recall": 0.9351,
+  "macro_f1": 0.9348114930903586,
+  "per_class": {
+    "T-shirt/top": {
+      "precision": 0.8862512363996043,
+      "recall": 0.896,
+      "f1-score": 0.8910989557434112,
+      "support": 1000.0
+    },
+    "Trouser": {
+      "precision": 0.9929506545820745,
+      "recall": 0.986,
+      "f1-score": 0.9894631209232313,
+      "support": 1000.0
+    },
+    "Pullover": {
+      "precision": 0.9119119119119119,
+      "recall": 0.911,
+      "f1-score": 0.9114557278639319,
+      "support": 1000.0
+    },
+    "Dress": {
+      "precision": 0.9323383084577115,
+      "recall": 0.937,
+      "f1-score": 0.9346633416458853,
+      "support": 1000.0
+    },
+    "Coat": {
+      "precision": 0.8848368522072937,
+      "recall": 0.922,
+      "f1-score": 0.9030362389813908,
+      "support": 1000.0
+    },
+    "Sandal": {
+      "precision": 0.9849548645937813,
+      "recall": 0.982,
+      "f1-score": 0.9834752128192289,
+      "support": 1000.0
+    },
+    "Shirt": {
+      "precision": 0.8329787234042553,
+      "recall": 0.783,
+      "f1-score": 0.8072164948453608,
+      "support": 1000.0
+    },
+    "Sneaker": {
+      "precision": 0.9533527696793003,
+      "recall": 0.981,
+      "f1-score": 0.9669788072942336,
+      "support": 1000.0
+    },
+    "Bag": {
+      "precision": 0.9880478087649402,
+      "recall": 0.992,
+      "f1-score": 0.9900199600798403,
+      "support": 1000.0
+    },
+    "Ankle boot": {
+      "precision": 0.9806122448979592,
+      "recall": 0.961,
+      "f1-score": 0.9707070707070707,
+      "support": 1000.0
+    }
+  },
+  "tuning_results": [
+    {
+      "config": "Config A (lr=1e-3, drop=0.3)",
+      "val_accuracy": 0.9432,
+      "train_time_sec": 62.1
+    },
+    {
+      "config": "Config B (lr=5e-4, drop=0.4)",
+      "val_accuracy": 0.9381,
+      "train_time_sec": 60.1
+    }
+  ]
+}
