@@ -1,0 +1,75 @@
+{
+  "model": "HOG + LinearSVC (C=0.01)",
+  "averaging": "macro",
+  "test_accuracy": 0.8858,
+  "macro_precision": 0.8849426974886532,
+  "macro_recall": 0.8858,
+  "macro_f1": 0.8851703059391968,
+  "per_class": {
+    "T-shirt/top": {
+      "precision": 0.8382936507936508,
+      "recall": 0.845,
+      "f1-score": 0.8416334661354582,
+      "support": 1000.0
+    },
+    "Trouser": {
+      "precision": 0.969939879759519,
+      "recall": 0.968,
+      "f1-score": 0.968968968968969,
+      "support": 1000.0
+    },
+    "Pullover": {
+      "precision": 0.8133068520357497,
+      "recall": 0.819,
+      "f1-score": 0.8161434977578476,
+      "support": 1000.0
+    },
+    "Dress": {
+      "precision": 0.881592039800995,
+      "recall": 0.886,
+      "f1-score": 0.883790523690773,
+      "support": 1000.0
+    },
+    "Coat": {
+      "precision": 0.7954110898661568,
+      "recall": 0.832,
+      "f1-score": 0.8132942326490714,
+      "support": 1000.0
+    },
+    "Sandal": {
+      "precision": 0.9666666666666667,
+      "recall": 0.957,
+      "f1-score": 0.9618090452261306,
+      "support": 1000.0
+    },
+    "Shirt": {
+      "precision": 0.7181719260065288,
+      "recall": 0.66,
+      "f1-score": 0.6878582595101616,
+      "support": 1000.0
+    },
+    "Sneaker": {
+      "precision": 0.9300291545189504,
+      "recall": 0.957,
+      "f1-score": 0.9433218334154756,
+      "support": 1000.0
+    },
+    "Bag": {
+      "precision": 0.9655172413793104,
+      "recall": 0.98,
+      "f1-score": 0.9727047146401985,
+      "support": 1000.0
+    },
+    "Ankle boot": {
+      "precision": 0.970498474059003,
+      "recall": 0.954,
+      "f1-score": 0.962178517397882,
+      "support": 1000.0
+    }
+  },
+  "val_comparison": {
+    "Raw Pixels + LogReg": 0.8626,
+    "HOG + LinearSVC": 0.8883,
+    "HOG + RandomForest": 0.875
+  }
+}
