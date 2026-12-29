@@ -1,0 +1,11 @@
+id,subject,question,predicted_class,expected_sources,expected_keywords
+1,dataset,Which company's product photos are used in Fashion-MNIST?,,docs/dataset.md > Origin,Zalando
+2,dataset,What range of values can a pixel take?,,docs/dataset.md > Image format;docs/images.md > Image properties,0;255
+3,classes,Why is this class easy to recognize?,Trouser,docs/classes/trouser.md > Common confusions;docs/images.md > Easiest and hardest classes,leg
+4,classes,Which classes are footwear?,,docs/dataset.md > The 10 classes;docs/classes/sneaker.md > Common confusions;docs/classes/sandal.md > Common confusions;docs/classes/ankle_boot.md > Common confusions,Sandal;Sneaker;Ankle boot
+5,images,How are pixel values preprocessed before training?,,docs/images.md > Preprocessing,255
+6,images,What F1-score does the baseline reach on this class?,6,docs/images.md > Per-class F1-scores;docs/images.md > Easiest and hardest classes,0.69
+7,domain,Which fabrics are used for evening wear?,Dress,docs/classes/dress.md > Materials,silk|satin
+8,domain,How should I store a bag to keep its shape?,,docs/classes/bag.md > Care,paper
+9,off_topic,What is the weather forecast for Paris tomorrow?,,,
+10,off_topic,How do I fix a flat bicycle tire?,Coat,,
