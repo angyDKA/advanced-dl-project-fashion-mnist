@@ -39,6 +39,3 @@ Fashion-MNIST is harder, but keeps the same format (same size, same number of im
 The images are small and in grayscale, so details such as color, texture or fabric are lost.
 Each image shows one item on a plain background, which is far from real-world photos.
 Some classes look very similar (for example Shirt, T-shirt/top, Pullover and Coat), which causes classification errors.
-
-## Source
-https://github.com/zalandoresearch/fashion-mnist
