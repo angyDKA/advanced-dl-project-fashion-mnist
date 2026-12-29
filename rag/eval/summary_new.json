@@ -1,0 +1,11 @@
+{
+  "questions": 10,
+  "source_found": 1.0,
+  "keywords_found": 1.0,
+  "false_refusals": 0,
+  "off_topic_refused": 1.0,
+  "off_topic_no_sources": 1.0,
+  "mean_sources_on_topic": 2.25,
+  "passed": "10/10",
+  "mean_seconds": 2.23
+}

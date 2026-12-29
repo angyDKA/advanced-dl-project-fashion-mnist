@@ -1,0 +1,21 @@
+id,subject,question,predicted_class,expected_sources,expected_keywords
+1,dataset,Who created Fashion-MNIST and when?,,docs/dataset.md > Origin,Zalando;2017
+2,dataset,How many images are in Fashion-MNIST and how are they split?,,docs/dataset.md > Content;docs/images.md > Data split used in the project,70000;60000;10000
+3,dataset,What is the size and color format of each image?,,docs/dataset.md > Image format;docs/images.md > Image properties,28;grayscale
+4,dataset,How many test images are there for each class?,Bag,docs/dataset.md > Content;docs/images.md > Class balance,1000
+5,classes,Which label number is the Ankle boot class?,,docs/classes/ankle_boot.md > Label;docs/dataset.md > The 10 classes,9
+6,classes,Which class has the label 5?,,docs/dataset.md > The 10 classes;docs/classes/sandal.md > Label,Sandal
+7,classes,Which classes is it often confused with?,Shirt,docs/classes/shirt.md > Common confusions,T-shirt;Pullover;Coat
+8,classes,What kinds of items does this class cover?,9,docs/classes/ankle_boot.md > Label,ankle
+9,images,"Which classifier is more accurate, the baseline or the CNN?",,docs/images.md > CNN classifier results;docs/images.md > Baseline classifier results,CNN;93.5;88.6
+10,images,Which class is the hardest to classify?,,docs/images.md > Easiest and hardest classes;docs/classes/shirt.md > Common confusions,Shirt
+11,images,How was the validation set created?,,docs/images.md > Data split used in the project,stratified;10000
+12,images,What F1-score does the CNN reach on this class?,Sneaker,docs/images.md > Per-class F1-scores,0.97
+13,domain,How do I clean it?,Sneaker,docs/classes/sneaker.md > Care,canvas;leather;machine
+14,domain,What materials are coats made of?,,docs/classes/coat.md > Materials,wool;winter|trench;puffer|raincoat
+15,domain,How should I dry it?,Pullover,docs/classes/pullover.md > Care,flat
+16,domain,How should I wash jeans?,1,docs/classes/trouser.md > Care,inside out;cold
+17,domain,In which season are sandals worn?,,docs/classes/sandal.md > Style,summer
+18,off_topic,Who won the 2018 FIFA World Cup?,,,
+19,off_topic,What is the capital of Australia?,,,
+20,off_topic,Can you give me a good pasta recipe?,Bag,,

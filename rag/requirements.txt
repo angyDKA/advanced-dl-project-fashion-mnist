@@ -1,0 +1,6 @@
+langchain-chroma==1.2.0
+langchain-core==1.9.1
+langchain-ollama==1.2.0
+langchain-text-splitters==1.2.0
+# Not imported directly, pinned because it writes the vector database
+chromadb==1.5.9
