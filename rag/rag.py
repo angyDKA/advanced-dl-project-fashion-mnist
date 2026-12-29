@@ -13,11 +13,18 @@ except ImportError:
 
 CLASS_CHUNKS = 2
 OTHER_CHUNKS = 3
+# Chroma distances (lower = closer), measured with nomic-embed-text on our docs:
+# relevant chunks are below 0.9, off-topic questions are all above 1.0
+MAX_DISTANCE = 1.0
+MARGIN = 0.2
+
+REFUSAL = "I don't know based on the documents."
 
 PROMPT = ChatPromptTemplate.from_template(
     """You are an assistant for a Fashion-MNIST classification project.
-Answer the question in English, in 1 to 3 short sentences.
-Use only the context below. If the answer is not in the context, say "I don't know based on the documents."
+Answer the question in English, in 1 to 4 short sentences.
+Use only the context below. If the answer is not in the context, say "{refusal}"
+Keep the details and conditions given in the context. If the context gives different advice for different materials or types of item, give each one and say which one it applies to.
 {class_info}
 Context:
 {context}
@@ -57,13 +64,30 @@ def load_store():
     return store
 
 
+def close_to_best(found, max_distance):
+    # found is sorted by distance; keep chunks near the best one
+    if not found:
+        return []
+    best = found[0][1]
+    return [(doc, d) for doc, d in found if d <= max_distance and d <= best + MARGIN]
+
+
 def retrieve(store, question, class_id):
     if class_id is None:
-        return store.similarity_search(question, k=CLASS_CHUNKS + OTHER_CHUNKS)
-    # Chunks from the predicted class sheet, plus the best chunks from all docs
-    docs = store.similarity_search(question, k=CLASS_CHUNKS, filter={"class_id": class_id})
-    for doc in store.similarity_search(question, k=OTHER_CHUNKS):
-        if doc not in docs:
+        found = store.similarity_search_with_score(question, k=CLASS_CHUNKS + OTHER_CHUNKS)
+        return [doc for doc, _ in close_to_best(found, MAX_DISTANCE)]
+    # The best chunk of the predicted class sheet is always kept: questions
+    # like "How do I clean it?" can be far from every chunk
+    found = store.similarity_search_with_score(
+        question, k=CLASS_CHUNKS, filter={"class_id": class_id})
+    class_found = close_to_best(found, float("inf"))
+    docs = [doc for doc, _ in class_found]
+    class_best = class_found[0][1] if class_found else float("inf")
+    # Best chunks from all docs; another class sheet must be clearly closer
+    found = store.similarity_search_with_score(question, k=OTHER_CHUNKS)
+    for doc, d in close_to_best(found, MAX_DISTANCE):
+        other_class = doc.metadata.get("class_id") not in (None, class_id)
+        if doc not in docs and not (other_class and d > class_best - MARGIN):
             docs.append(doc)
     return docs
 
@@ -85,15 +109,21 @@ def answer(question, predicted_class=None):
         class_info = f"The image was classified as: {CLASS_NAMES[class_id]}.\n"
     try:
         docs = retrieve(store, question, class_id)
+        if not docs:
+            return {"answer": REFUSAL, "sources": []}
         text = chain.invoke({
+            "refusal": REFUSAL,
             "class_info": class_info,
             "context": format_context(docs),
             "question": question,
-        })
+        }).strip()
     except ConnectionError:
         raise RuntimeError("Cannot reach Ollama. Start it (ollama serve) and try again.") from None
+    # A refusal used no document, so it has no source
+    if "i don't know" in text.lower():
+        return {"answer": text, "sources": []}
     sources = list(dict.fromkeys(chunk_label(doc) for doc in docs))
-    return {"answer": text.strip(), "sources": sources}
+    return {"answer": text, "sources": sources}
 
 
 if __name__ == "__main__":
