@@ -1,6 +1,6 @@
 """Evaluate answer() on eval/questions.csv.
 
-Usage (from any folder): python rag/eval/evaluate.py <label>
+Usage (from any folder): python rag/eval/evaluate.py <label> [questions file, default questions.csv]
 Writes eval/results_<label>.csv (one row per question) and eval/summary_<label>.json.
 """
 import csv
@@ -86,7 +86,8 @@ def summarize(results):
 
 def main():
     label = sys.argv[1] if len(sys.argv) > 1 else "current"
-    with open(EVAL_DIR / "questions.csv", encoding="utf-8", newline="") as f:
+    questions_file = sys.argv[2] if len(sys.argv) > 2 else "questions.csv"
+    with open(EVAL_DIR / questions_file, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
 
     # Warm-up call so model loading time is not counted in the first question

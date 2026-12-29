@@ -119,7 +119,6 @@ def answer(question, predicted_class=None):
         }).strip()
     except ConnectionError:
         raise RuntimeError("Cannot reach Ollama. Start it (ollama serve) and try again.") from None
-    # A refusal used no document, so it has no source
     if "i don't know" in text.lower():
         return {"answer": text, "sources": []}
     sources = list(dict.fromkeys(chunk_label(doc) for doc in docs))

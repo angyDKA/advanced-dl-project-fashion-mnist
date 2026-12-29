@@ -1,0 +1,11 @@
+id,subject,question,predicted_class,passed,source_ok,keywords_ok,refused,n_sources,seconds,answer,sources
+1,dataset,Which company's product photos are used in Fashion-MNIST?,,True,True,True,False,3,4.94,"The product photos used in Fashion-MNIST are from Zalando, an online fashion shop.",docs/dataset.md > Origin | docs/dataset.md > Content | docs/images.md > Image properties
+2,dataset,What range of values can a pixel take?,,True,True,True,False,2,1.91,A pixel can take values between 0 (black) and 255 (white).,docs/images.md > Preprocessing | docs/dataset.md > Image format
+3,classes,Why is this class easy to recognize?,Trouser,True,True,True,False,1,1.91,This class is easy to recognize because of its distinctive shape with two legs.,docs/classes/trouser.md > Common confusions
+4,classes,Which classes are footwear?,,True,True,True,False,5,2.03,"The classes that are footwear are Sneaker (class 7), Sandal (class 5), and Ankle boot (class 9).",docs/classes/sneaker.md > Label | docs/classes/sneaker.md > Common confusions | docs/classes/ankle_boot.md > Label | docs/classes/sandal.md > Label | docs/classes/ankle_boot.md > Common confusions
+5,images,How are pixel values preprocessed before training?,,True,True,True,False,1,1.9,"Pixel values are normalized to the range [0, 1] by dividing by 255.",docs/images.md > Preprocessing
+6,images,What F1-score does the baseline reach on this class?,6,True,True,True,False,4,2.08,The baseline F1-score for the Shirt class is 0.69 / 0.81.,docs/classes/shirt.md > Label | docs/classes/shirt.md > Common confusions | docs/images.md > Per-class F1-scores | docs/images.md > Class balance
+7,domain,Which fabrics are used for evening wear?,Dress,True,True,True,False,1,1.92,"For evening wear, the following fabrics are used: silk and satin.",docs/classes/dress.md > Materials
+8,domain,How should I store a bag to keep its shape?,,True,True,True,False,1,1.95,"This advice applies to leather bags. Store bags stuffed with paper to keep their shape, in a dust bag.",docs/classes/bag.md > Care
+9,off_topic,What is the weather forecast for Paris tomorrow?,,True,,,True,0,1.77,I don't know based on the documents.,
+10,off_topic,How do I fix a flat bicycle tire?,Coat,True,,,True,0,1.87,I don't know based on the documents.,
