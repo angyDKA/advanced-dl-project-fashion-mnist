@@ -5,7 +5,11 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 
-from config import CHROMA_DIR, CLASS_NAMES, COLLECTION_NAME, EMBEDDING_MODEL, LLM_MODEL
+# Relative import when used as rag.rag (e.g. from the app), plain import when run as a script
+try:
+    from .config import CHROMA_DIR, CLASS_NAMES, COLLECTION_NAME, EMBEDDING_MODEL, LLM_MODEL
+except ImportError:
+    from config import CHROMA_DIR, CLASS_NAMES, COLLECTION_NAME, EMBEDDING_MODEL, LLM_MODEL
 
 CLASS_CHUNKS = 2
 OTHER_CHUNKS = 3
