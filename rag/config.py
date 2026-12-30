@@ -1,6 +1,7 @@
 from pathlib import Path
+import os
 
-LLM_MODEL = "llama3.2"
+LLM_MODEL = os.getenv("LLM_MODEL", "llama3.2")
 EMBEDDING_MODEL = "nomic-embed-text"
 
 # Paths are built from this file's folder, so scripts work from any directory
