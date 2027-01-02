@@ -1,8 +1,12 @@
+import os
+import warnings
 import torch
 import torch.nn.functional as F
 from PIL import Image
 from torchvision import transforms
 from cvae import CVAE, CLASSES
+
+DEFAULT_CVAE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cvae.pth")
 
 WORDS_TO_CLASS = {
     "t-shirt": 0, "tee": 0, "top": 0,
@@ -17,7 +21,7 @@ WORDS_TO_CLASS = {
     "boot": 9,
 }
 
-def load_cvae(path="cvae.pth"):
+def load_cvae(path=DEFAULT_CVAE_PATH):
     ckpt = torch.load(path, map_location="cpu")
     model = CVAE(z_dim=ckpt["z_dim"])
     model.load_state_dict(ckpt["weights"])
@@ -51,7 +55,7 @@ def gen_from_ref(ref_pil, target_idx, noise=0.4, model=None):
         img = model.decode(z, y_oh).view(28, 28)
     return transforms.ToPILImage()(img), target_idx
 
-def eval_with_classifier(cnn_model, per_class=50, cvae_path="cvae.pth"):
+def eval_with_classifier(cnn_model, per_class=50, cvae_path=DEFAULT_CVAE_PATH):
     model = load_cvae(cvae_path)
     cnn_model.eval()
     correct, total = 0, 0
@@ -78,12 +82,23 @@ if __name__ == "__main__":
 
 # wrapper for the gradio app: picks the class, makes a PIL image from text or a ref pic
 def generater(prompt=None, ref_image=None, class_name=None):
-    model = load_cvae("cvae.pth")
+    model = load_cvae(DEFAULT_CVAE_PATH)
     if class_name:
         idx = [c.lower() for c in CLASSES].index(class_name.lower())
     elif prompt:
-        idx = text_to_label(prompt)
+        try:
+            idx = text_to_label(prompt)
+        except ValueError:
+            warnings.warn(
+                f"No known clothing keyword in prompt {prompt!r}; defaulting to class 0 (T-shirt/top).",
+                UserWarning,
+            )
+            idx = 0
     else:
+        warnings.warn(
+            "No class_name or prompt provided; defaulting to class 0 (T-shirt/top).",
+            UserWarning,
+        )
         idx = 0
 
     if ref_image is not None:
@@ -94,4 +109,3 @@ def generater(prompt=None, ref_image=None, class_name=None):
     y_oh = F.one_hot(torch.tensor([idx]), 10).float()
     img = model.decode(z, y_oh).view(28, 28)
     return transforms.ToPILImage()(img)
-
